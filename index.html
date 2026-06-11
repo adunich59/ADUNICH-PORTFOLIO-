@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>𝔸𝔻𝕌ℕ𝕀ℂℍʳᵉᵗⁱʳᵉᵈ༒ · developer & builder</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0e17;
+      background-image: 
+        radial-gradient(ellipse at 20% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(99, 102, 241, 0.06) 0%, transparent 50%);
+      font-family: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 750px;
+      perspective: 1000px;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(56, 189, 248, 0.12);
+      border-radius: 2.8rem;
+      box-shadow: 
+        0 20px 50px -10px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(56, 189, 248, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      padding: 2.8rem 2.5rem;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: cardAppear 0.7s ease-out;
+    }
+
+    @keyframes cardAppear {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .glass-card:hover {
+      box-shadow: 
+        0 30px 60px -12px rgba(0, 180, 255, 0.15),
+        0 0 0 1px rgba(56, 189, 248, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Profile Section */
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #06b6d4, #3b82f6, #8b5cf6, #06b6d4);
+      animation: rotateRing 4s linear infinite;
+      opacity: 0.7;
+      filter: blur(4px);
+    }
+
+    @keyframes rotateRing {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .avatar-frame {
+      position: relative;
+      width: 135px;
+      height: 135px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 3px solid rgba(56, 189, 248, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 150, 255, 0.3);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      font-weight: 500;
+      color: #7dd3fc;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="%2338bdf8"><circle cx="50" cy="38" r="18" fill="%23bae6fd" opacity="0.9"/><circle cx="50" cy="78" r="28" fill="%2338bdf8" opacity="0.8"/><circle cx="32" cy="50" r="10" fill="%23e0f2fe"/><circle cx="68" cy="50" r="10" fill="%23e0f2fe"/></svg>');
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.3s ease;
+    }
+
+    .avatar-frame:hover .avatar {
+      transform: scale(1.05);
+    }
+
+    .online-indicator {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 18px;
+      height: 18px;
+      background: #10b981;
+      border-radius: 50%;
+      border: 3px solid #0f172a;
+      z-index: 3;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.9);
+      }
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #bae6fd 50%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.4rem;
+    }
+
+    .title-badge {
+      background: rgba(56, 189, 248, 0.1);
+      padding: 0.5rem 1.6rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .title-badge:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+    }
+
+    .title-badge i {
+      font-size: 0.9rem;
+      color: #38bdf8;
+    }
+
+    /* Bio Section */
+    .bio-text {
+      text-align: center;
+      margin: 1.8rem 0 2rem;
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      max-width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 400;
+      line-height: 1.7;
+      animation: fadeIn 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .highlight {
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    /* Stats Section */
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin: 2rem 0 2.2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+      transition: transform 0.3s ease;
+      cursor: default;
+    }
+
+    .stat-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #f0f9ff;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #f0f9ff, #bae6fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+      margin-top: 0.2rem;
+      font-weight: 500;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #7dd3fc;
+      margin: 2rem 0 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      opacity: 0.9;
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: '';
+      height: 1px;
+      width: 30px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5), transparent);
+    }
+
+    /* Tech Stack */
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin: 1rem 0 2rem;
+    }
+
+    .tech-tag {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.55rem 1.2rem;
+      border-radius: 2.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #b9e0f7;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: default;
+    }
+
+    .tech-tag i {
+      color: #38bdf8;
+      font-size: 0.9rem;
+      transition: transform 0.3s ease;
+    }
+
+    .tech-tag:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #f0f9ff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+    }
+
+    .tech-tag:hover i {
+      transform: scale(1.2);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 1.4rem;
+      padding: 1.4rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      text-align: center;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.1), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .project-card:hover {
+      background: rgba(56, 189, 248, 0.06);
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.1);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-icon {
+      font-size: 2rem;
+      color: #38bdf8;
+      margin-bottom: 0.7rem;
+      transition: transform 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-card:hover .project-icon {
+      transform: scale(1.1);
+    }
+
+    .project-name {
+      font-weight: 600;
+      color: #e2e8f0;
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-desc {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      position: relative;
+      z-index: 1;
+      line-height: 1.4;
+    }
+
+    /* Social Links */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      flex-wrap: wrap;
+    }
+
+    .social-icon {
+      color: #94a3b8;
+      font-size: 1.4rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      background: rgba(255, 255, 255, 0.02);
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .social-icon::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.2), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .social-icon:hover {
+      color: #38bdf8;
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.3);
+    }
+
+    .social-icon:hover::before {
+      opacity: 1;
+    }
+
+    /* Footer */
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #64748b;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .footer-note i.fa-heart {
+      color: #38bdf8;
+      animation: heartbeat 1.5s ease infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .glass-card {
+        padding: 2rem 1.3rem;
+        border-radius: 2.2rem;
+      }
+
+      h1 {
+        font-size: 2.1rem;
+      }
+
+      .stats-row {
+        gap: 1.5rem;
+      }
+
+      .stat-number {
+        font-size: 1.8rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+        max-width: 280px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .social-links {
+        gap: 1rem;
+      }
+
+      .social-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+      }
+    }
+
+    /* Smooth scrolling for whole page */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="glass-card">
+      
+      <!-- Profile Section -->
+      <div class="profile-header">
+        <div class="avatar-wrapper">
+          <div class="avatar-ring"></div>
+          <div class="avatar-frame">
+            <div class="avatar" aria-label="Developer avatar" role="img"></div>
+            <div class="online-indicator" title="Available for projects"></div>
+          </div>
+        </div>
+        <h1>Alex Rivera</h1>
+        <div class="title-badge">
+          <i class="fas fa-terminal"></i> Full-stack developer
+        </div>
+      </div>
+
+      <!-- Bio -->
+      <div class="bio-text">
+        <span class="highlight">Crafting robust digital experiences</span> from backend architecture to pixel-perfect interfaces. 
+        Passionate about open source, cloud-native tools, and turning complex problems into elegant code.
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-number">7+</div>
+          <div class="stat-label">Years coding</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">30+</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">12k</div>
+          <div class="stat-label">GitHub stars</div>
+        </div>
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="section-title">
+        <i class="fas fa-cog"></i> tech arsenal
+      </div>
+      <div class="tech-stack">
+        <span class="tech-tag"><i class="fab fa-js"></i> JavaScript</span>
+        <span class="tech-tag"><i class="fab fa-python"></i> Python</span>
+        <span class="tech-tag"><i class="fab fa-react"></i> React</span>
+        <span class="tech-tag"><i class="fas fa-leaf"></i> Node.js</span>
+        <span class="tech-tag"><i class="fas fa-database"></i> PostgreSQL</span>
+        <span class="tech-tag"><i class="fab fa-docker"></i> Docker</span>
+        <span class="tech-tag"><i class="fas fa-cloud"></i> AWS</span>
+      </div>
+
+      <!-- Projects -->
+      <div class="section-title">
+        <i class="fas fa-code-branch"></i> recent builds
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-cloud-sun"></i></div>
+          <div class="project-name">Stratus</div>
+          <div class="project-desc">serverless monitoring dashboard</div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-mobile-alt"></i></div>
+          <div class="project-name">Lume</div>
+          <div class="project-desc">cross-platform productivity app</div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-robot"></i></div>
+          <div class="project-name">Aether</div>
+          <div class="project-desc">AI code review assistant</div>
+        </div>
+      </div>
+
+      <!-- Social Links -->
+      <div class="social-links">
+        <a href="#" class="social-icon" aria-label="GitHub profile" title="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="#" class="social-icon" aria-label="LinkedIn profile" title="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="#" class="social-icon" aria-label="Twitter profile" title="Twitter">
+          <i class="fab fa-x-twitter"></i>
+        </a>
+        <a href="#" class="social-icon" aria-label="Email contact" title="Email">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer-note">
+        <i class="far fa-copyright"></i> 2026 𝔸𝔻𝕌ℕ𝕀ℂℍʳᵉᵗⁱʳᵉᵈ༒ — built with love <i class="fas fa-heart"></i> and caffeine
+      </div>
+    </div>
+  </div>
+</body>
+</html>
